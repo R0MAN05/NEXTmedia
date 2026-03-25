@@ -1,8 +1,8 @@
-import express from "express";
+import express, { type Router } from "express";
 import { protectRoute } from "../middleware/protectRoute.js";
 import { CommentOnPost, createPost, deletePost, likeUnlikePost, getAllPosts, getLikedPosts, getFollowingPosts, getUserPosts } from "../controllers/post.controller.js";
 
-const router = express.Router();
+const router:Router = express.Router();
 
 router.get("/all", protectRoute, getAllPosts);
 router.get("/following", protectRoute, getFollowingPosts);
