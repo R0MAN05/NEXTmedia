@@ -1,8 +1,8 @@
-import express from "express";
+import express, { type Router } from "express";
 import { protectRoute } from "../middleware/protectRoute.js";
 import { getUserProfile, followUnfollowUser, getSuggestedUsers, updateUserProfile, deleteUser} from "../controllers/user.controller.js"
 
-const router = express.Router();
+const router:Router = express.Router();
 
 router.get("/profile/:username", protectRoute, getUserProfile);
 

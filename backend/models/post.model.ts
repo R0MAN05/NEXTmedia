@@ -1,8 +1,19 @@
-import mongoose, { Mongoose } from "mongoose";
+import mongoose, { Document, Schema, model } from "mongoose";
 
-const postSchema = new mongoose.Schema({
+export interface IPost extends Document {
+    user: mongoose.Types.ObjectId;      // Fixed: One user per post (removed [])
+    text?: string;                      // Added '?' because a post might only be an image
+    img?: string;                     
+    likes: mongoose.Types.ObjectId[];   // Correct: Array of user IDs who liked
+    comments: {
+        text: string;
+        user: mongoose.Types.ObjectId;  // Fixed: One user per comment (removed [])
+    }[];
+}
+
+const postSchema = new Schema<IPost>({
     user: {
-        type: mongoose.Schema.Types.ObjectId, //Specifies that this field must be a unique MongoDB ObjectId (the 24-character hex string).
+        type: Schema.Types.ObjectId, //Specifies that this field must be a unique MongoDB ObjectId (the 24-character hex string).
         ref: 'User',  //Tells Mongoose that this ID points to a document in the 'User' collection, enabling "population" (linking data).
         required: true,  //Ensures a post cannot be saved unless it is linked to a user.
     },
@@ -14,7 +25,7 @@ const postSchema = new mongoose.Schema({
     },
     likes: [     //An Array ([]) of User ObjectIds. This keeps track of every user who liked the post to prevent duplicate likes and show total counts.
         {
-            type: mongoose.Schema.Types.ObjectId,
+            type: Schema.Types.ObjectId,
             ref: 'User',
         }
     ],
@@ -25,7 +36,7 @@ const postSchema = new mongoose.Schema({
                 required: true,
             },
             user: {
-                type: mongoose.Schema.Types.ObjectId,
+                type: Schema.Types.ObjectId,
                 ref: 'User',
                 required: true,
             },
@@ -35,6 +46,6 @@ const postSchema = new mongoose.Schema({
 
 }, { timestamps: true });
 
-const post = mongoose.model('Post', postSchema);
+const Post = model<IPost>('Post', postSchema);
 
-export default post;
+export default Post;
